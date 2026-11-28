@@ -1,0 +1,220 @@
+# 首屏与默认规则
+frame 0
+text 开赛设置
+text 11 分
+text 3 局
+text 每 2 分换发
+text 每队暂停 1 次
+observe
+input button.sw1.short_press
+frame 0
+appeared 比赛开始
+text 第 1 局
+
+# SW1/SW2 加分
+observe
+input button.sw1.short_press
+frame 0
+slot-changed 0 1
+observe
+input button.sw2.short_press
+frame 0
+slot-changed 1 1
+
+# 左右摇杆减分
+observe
+input knob.rotate_ccw
+frame 0
+slot-changed 0 0
+observe
+input knob.rotate_cw
+frame 0
+slot-changed 1 0
+
+# 上摇杆撤销最近一次修正
+observe
+input joystick.up
+frame 0
+slot-changed 1 1
+appeared 已撤销上一分
+
+# 下摇杆进入暂停，A 方使用一次，单调时钟自动结束
+observe
+input joystick.down
+frame 0
+appeared 比赛暂停
+appeared 请选择使用暂停的一方
+observe
+input button.sw1.short_press
+frame 0
+appeared A 方暂停 · 剩余 60 秒
+observe
+frame 10000
+text A 方暂停 · 剩余 50 秒
+frame 10000
+text A 方暂停 · 剩余 40 秒
+frame 10000
+text A 方暂停 · 剩余 30 秒
+frame 10000
+text A 方暂停 · 剩余 20 秒
+frame 10000
+text A 方暂停 · 剩余 10 秒
+frame 10000
+appeared 暂停结束，比赛继续
+text 第 1 局
+
+# B 方使用一次，再次暂停被拒绝
+observe
+input joystick.down
+frame 0
+appeared B 方暂停 · 剩余 60 秒
+observe
+input joystick.down
+frame 0
+appeared 比赛继续
+observe
+input joystick.down
+frame 0
+appeared 双方暂停次数均已用完
+
+# 触屏点击 A 方卡片加分
+observe
+event 1 160 260
+event 3 160 260
+frame 33
+slot-changed 0 1
+
+# 拖动超过阈值不触发点击
+observe
+event 1 160 260
+event 2 180 260
+event 3 180 260
+frame 33
+unchanged
+
+# 11:0 后必须二次确认，错误一方不能确认
+observe
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+frame 0
+appeared A 方赢得本局
+text 本局比分已锁定
+observe
+input button.sw2.short_press
+frame 0
+appeared 请由赢家确认本局
+observe
+input button.sw1.short_press
+frame 0
+appeared 进入下一局
+text 第 2 局
+
+# 第二局确认后结束比赛
+observe
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+frame 0
+appeared A 方赢得本局
+observe
+input button.sw1.short_press
+frame 0
+appeared 比赛结束
+text A 方赢得比赛
+text 2 : 0
+
+# 局史与返回
+observe
+input joystick.up
+frame 0
+text 局史
+text 11 : 0
+text A 方胜
+observe
+input joystick.up
+frame 0
+text A 方赢得比赛
+
+# 再来一场，验证 10:10 后净胜 2 分
+observe
+input button.sw1.short_press
+frame 0
+appeared 比赛开始
+text 第 1 局
+observe
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw1.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+input button.sw2.short_press
+frame 0
+text 第 1 局
+observe
+input button.sw1.short_press
+frame 0
+text 第 1 局
+slot-changed 0 11
+observe
+input button.sw2.short_press
+frame 0
+text 第 1 局
+slot-changed 1 11
+observe
+input button.sw1.short_press
+frame 0
+text 第 1 局
+slot-changed 0 12
+observe
+input button.sw1.short_press
+frame 0
+appeared A 方赢得本局
+observe
+input joystick.up
+frame 0
+appeared 已撤销上一分
+text 第 1 局
+slot-changed 0 12
+
+# 触屏两次确认重置，回到开赛设置
+observe
+event 1 570 440
+event 3 570 440
+frame 0
+appeared 再点一次“重置”确认
+observe
+event 1 570 440
+event 3 570 440
+frame 0
+appeared 已重置比赛
+text 开赛设置

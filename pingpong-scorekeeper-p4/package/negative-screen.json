@@ -1,0 +1,12 @@
+{
+  "dashboard": {
+    "title": "乒乓球计分器",
+    "headline": "11 分 · 3 局 2 胜",
+    "note": "每队暂停 1 次，每次 60 秒；局末二次确认",
+    "footer": "全局键退出",
+    "visualStyle": "clean",
+    "visualPalette": "ocean",
+    "visualLayout": "tool",
+    "visualSprite": "timer"
+  }
+}

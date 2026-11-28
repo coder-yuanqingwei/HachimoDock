@@ -1,0 +1,9 @@
+{
+  "id": "pingpong-scorekeeper",
+  "name": "乒乓球计分器",
+  "version": "1.0.0",
+  "author": "PetUI",
+  "kind": "tool",
+  "wasmTouch": true,
+  "description": "记录乒乓球单场比分，支持 11/15/21 分、1/3/5 局、净胜 2 分与每 1/2 分换发。达到目标并净胜 2 分后二次确认赢局，先赢半数局数者结束比赛。"
+}

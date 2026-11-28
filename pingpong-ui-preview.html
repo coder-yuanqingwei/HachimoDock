@@ -1,0 +1,147 @@
+<style>
+:root{--pp-bg:var(--color-bg);--pp-surface:var(--color-surface);--pp-elevated:var(--color-surface-elevated);--pp-text:var(--color-text);--pp-muted:var(--color-text-muted);--pp-border:var(--color-border);--pp-accent:var(--color-accent);--pp-accent-text:var(--color-accent-text);--pp-blue:var(--color-info);--pp-red:var(--color-danger);--pp-green:var(--color-success);--pp-amber:var(--color-warning);--pp-hover:var(--color-hover);--pp-selection:var(--color-selection);--pp-focus:var(--color-focus)}
+*{box-sizing:border-box}
+.prototype{width:100%;max-width:720px;margin:0 auto;font-family:var(--font-family);color:var(--pp-text)}
+.prototype-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.prototype-head h1{font-size:22px;font-weight:600;margin:0}
+.prototype-head p{font-size:13px;color:var(--pp-muted);margin:4px 0 0}
+.approve{border:1px solid var(--pp-accent);background:var(--pp-accent);color:var(--pp-accent-text);border-radius:8px;padding:10px 14px;font:600 13px var(--font-family);cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{border:1px solid var(--pp-border);background:var(--pp-surface);color:var(--pp-muted);border-radius:8px;padding:8px 12px;font:500 13px var(--font-family);cursor:pointer}
+.tab.active{background:var(--pp-selection);border-color:var(--pp-accent);color:var(--pp-text)}
+.device{border:1px solid var(--pp-border);border-radius:18px;padding:8px;background:var(--pp-surface)}
+.screen{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:var(--pp-bg);container-type:inline-size;font-family:var(--font-family);color:var(--pp-text);user-select:none}
+.topbar{position:absolute;inset:0 0 auto;height:12.5%;display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;border-bottom:1px solid var(--pp-border);z-index:2}
+.brand{display:flex;align-items:center;gap:1.4cqw}
+.brand-mark{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--pp-accent);position:relative}
+.brand-mark:after{content:"";position:absolute;width:1.25cqw;height:1.25cqw;border-radius:50%;background:var(--pp-accent-text);left:31%;top:31%}
+.brand-text{font-size:2.05cqw;font-weight:650;letter-spacing:.04em}
+.top-meta{display:flex;align-items:center;gap:1.2cqw;font-size:1.65cqw;color:var(--pp-muted)}
+.pill{display:inline-flex;align-items:center;gap:.7cqw;padding:.65cqw 1.1cqw;border:1px solid var(--pp-border);border-radius:999px;background:var(--pp-surface);color:var(--pp-text);font-size:1.55cqw;font-weight:550}
+.dot{width:.85cqw;height:.85cqw;border-radius:50%;background:var(--pp-muted)}
+.dot.blue{background:var(--pp-blue)}.dot.red{background:var(--pp-red)}.dot.green{background:var(--pp-green)}
+.view{position:absolute;inset:12.5% 0 17.5%;padding:2.2% 2.8% 1.8%;z-index:1}
+.setup{height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:2.2%}
+.section-title{font-size:2.8cqw;font-weight:650;margin:0}
+.section-sub{font-size:1.65cqw;color:var(--pp-muted);margin:.6cqw 0 0}
+.setup-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:2.2%;min-height:0}
+.setup-card{border:1px solid var(--pp-border);border-radius:2cqw;background:var(--pp-surface);padding:1.6% 2.2%;display:flex;flex-direction:column;gap:1cqw}
+.card-label{font-size:1.55cqw;color:var(--pp-muted);font-weight:600;letter-spacing:.05em}
+.segment{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw}
+.segment button,.switch-row,.small-btn,.tool-btn,.primary-btn,.ghost-btn,.pause-choice{border:1px solid var(--pp-border);background:var(--pp-elevated);color:var(--pp-text);font-family:var(--font-family);cursor:pointer}
+.segment button{height:6.875cqw;min-height:44px;border-radius:1.1cqw;font-size:1.8cqw;font-weight:600}
+.segment button.selected{background:var(--pp-selection);border-color:var(--pp-accent)}
+.option-list{display:grid;gap:.9cqw}
+.switch-row{display:flex;align-items:center;justify-content:space-between;min-height:6.875cqw;border-radius:1.1cqw;padding:1.05cqw 1.2cqw;font-size:1.65cqw}
+.switch{width:4.2cqw;height:2.3cqw;border-radius:999px;background:var(--pp-border);position:relative}
+.switch:after{content:"";position:absolute;width:1.75cqw;height:1.75cqw;border-radius:50%;background:var(--pp-text);left:.28cqw;top:.275cqw}
+.switch.on{background:var(--pp-accent)}
+.switch.on:after{left:2.17cqw;background:var(--pp-accent-text)}
+.setup-foot{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.note{font-size:1.5cqw;color:var(--pp-muted);line-height:1.5}
+.primary-btn{height:6.875cqw;min-height:44px;min-width:19cqw;border-radius:1.2cqw;background:var(--pp-accent);border-color:var(--pp-accent);color:var(--pp-accent-text);font-size:1.9cqw;font-weight:650;padding:0 2.4cqw}
+.match{height:100%;display:grid;grid-template-rows:auto 1fr;gap:1.2%}
+.match-status{display:flex;align-items:center;justify-content:center;gap:1.2cqw;font-size:1.65cqw;color:var(--pp-muted);height:3cqw}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:1.6%;min-height:0}
+.team{position:relative;border:1px solid var(--pp-border);border-radius:2cqw;padding:2.2% 3%;display:grid;grid-template-rows:auto 1fr auto;align-items:center;overflow:hidden;cursor:pointer}
+.team.blue{background:color-mix(in srgb,var(--pp-blue) 9%,var(--pp-surface));border-color:color-mix(in srgb,var(--pp-blue) 45%,var(--pp-border))}
+.team.red{background:color-mix(in srgb,var(--pp-red) 9%,var(--pp-surface));border-color:color-mix(in srgb,var(--pp-red) 45%,var(--pp-border))}
+.team-head{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+.team-name{display:flex;align-items:center;gap:1cqw;font-size:2.15cqw;font-weight:650}
+.timeout-badge{display:inline-flex;align-items:center;justify-content:center;width:2.3cqw;height:2.3cqw;border:1px solid var(--pp-border);border-radius:.55cqw;background:var(--pp-surface);color:var(--pp-muted);font-size:1.35cqw;font-weight:750;line-height:1}
+.timeout-badge.used{background:var(--pp-amber);border-color:var(--pp-amber);color:var(--pp-bg)}
+.games{font-size:1.5cqw;color:var(--pp-muted)}
+.team-head-left{display:flex;flex-direction:column;align-items:flex-start;gap:.7cqw}
+.serve-ball{display:block;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--pp-accent-text);border:1px solid var(--pp-text)}
+.score-wrap{text-align:center;align-self:center}
+.score{font:650 15.5cqw/1 var(--font-mono);letter-spacing:-.06em}
+.team.blue .score{color:var(--pp-blue)}.team.red .score{color:var(--pp-red)}
+.score-hint{font-size:1.45cqw;color:var(--pp-muted);margin-top:.7cqw}
+.callout{position:absolute;top:17%;left:50%;transform:translateX(-50%);padding:.55cqw 1.1cqw;border-radius:999px;background:var(--pp-amber);color:var(--pp-bg);font-size:1.45cqw;font-weight:700;white-space:nowrap}
+.team-foot{display:flex;align-items:center;justify-content:center}
+.key-hint{font-size:1.35cqw;color:var(--pp-muted)}
+.toolbar{position:absolute;inset:auto 0 0;height:17.5%;padding:1.5% 2.8% 2%;display:grid;grid-template-columns:repeat(6,1fr);gap:1%;border-top:1px solid var(--pp-border);background:var(--pp-surface);z-index:2}
+.tool-btn{height:100%;border-radius:1.1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45cqw;font-size:1.45cqw;font-weight:550}
+.tool-icon{font-size:2.05cqw;line-height:1}
+.tool-btn.danger{color:var(--pp-red)}
+.tool-btn:disabled,.minus:disabled,.ghost-btn:disabled{opacity:.42;cursor:not-allowed}
+.overlay{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:5%;background:color-mix(in srgb,var(--pp-bg) 82%,var(--pp-surface))}
+.modal{width:74%;max-width:47cqw;border:1px solid var(--pp-border);border-radius:2.4cqw;background:var(--pp-surface);padding:3.4%;text-align:center}
+.modal-icon{width:7.2cqw;height:7.2cqw;border-radius:50%;background:var(--pp-selection);display:grid;place-items:center;margin:0 auto 1.4cqw;font-size:3.6cqw}
+.modal h2{font-size:3.1cqw;margin:0 0 .8cqw;font-weight:650}
+.modal p{font-size:1.75cqw;color:var(--pp-muted);margin:0 0 2.2cqw;line-height:1.55}
+.modal-score{font:650 6.4cqw/1.1 var(--font-mono);margin:1.2cqw 0}
+.modal-actions{display:flex;justify-content:center;gap:1.2cqw;margin-top:2.2cqw;flex-wrap:wrap}
+.modal-actions .primary-btn{height:6.875cqw;min-height:44px;min-width:16cqw;font-size:1.65cqw}
+.ghost-btn{height:6.875cqw;min-height:44px;border-radius:1.2cqw;padding:0 1.8cqw;font-size:1.65cqw;font-weight:550}
+.pause-picker{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;margin:1.6cqw 0}
+.pause-choice{height:6.875cqw;min-height:44px;border-radius:1.2cqw;font-size:1.8cqw;font-weight:650}
+.pill.warn{background:var(--pp-amber);border-color:var(--pp-amber);color:var(--pp-bg)}
+.history{text-align:left;margin:1.6cqw 0;display:grid;gap:.8cqw}
+.history-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1cqw;padding:1cqw 1.2cqw;border:1px solid var(--pp-border);border-radius:1cqw;font-size:1.55cqw}
+.history-row b{font:600 1.8cqw var(--font-mono)}
+.toast{position:absolute;left:50%;bottom:19.5%;transform:translateX(-50%);z-index:8;background:var(--pp-elevated);border:1px solid var(--pp-border);border-radius:999px;padding:.8cqw 1.5cqw;font-size:1.45cqw;color:var(--pp-text);white-space:nowrap;opacity:0;pointer-events:none}
+.toast.show{opacity:1}
+.prototype-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;color:var(--pp-muted)}
+@media(max-width:560px){.prototype-head{align-items:flex-start;flex-direction:column}.approve{width:100%}.prototype-foot{flex-direction:column}}
+</style>
+<div class="prototype">
+  <div class="prototype-head">
+    <div><h1>乒乓球计分器 · UI 原型</h1><p>640×480 触摸屏 · 核心单场计分 · 可点击下方画面体验</p></div>
+    <button class="approve" data-approve>确认此 UI</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="setup">开赛设置</button>
+    <button class="tab" data-tab="playing">比赛进行中</button>
+    <button class="tab" data-tab="confirm">局末确认</button>
+  </div>
+  <div class="device">
+    <div class="screen" id="screen">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span class="brand-text">乒乓球计分器</span></div>
+        <div class="top-meta"><span class="pill" id="formatPill">11 分 · 3 局 2 胜</span><span class="pill">全局键退出</span></div>
+      </div>
+      <div class="view" id="view"></div>
+      <div class="toolbar" id="toolbar"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+  <div class="prototype-foot"><span>实体键：SW1/SW2 加分 · 左右减分 · 上撤销 · 下暂停</span><span>画面内按钮 ≥44px · 大比分使用数字精灵</span></div>
+</div>
+<script>
+const state={view:'setup',phase:'setup',target:11,best:3,winByTwo:true,interval:2,score:[0,0],games:[0,0],history:[],startServer:0,server:0,pendingWinner:null,undo:null,message:'',swapped:false,pauseUsed:[false,false],pauseSide:null,pauseRemaining:0,pauseTimer:null,resetArmed:false};
+const $=s=>document.querySelector(s);
+const names=['A 方','B 方'];
+const winsNeeded=()=>Math.ceil(state.best/2);
+const other=s=>1-s;
+const serverAt=(a,b,start)=>{const total=a+b;if(state.winByTwo&&a>=state.target-1&&b>=state.target-1)return total%2===0?start:other(start);return Math.floor(total/state.interval)%2===0?start:other(start)};
+const isWon=(a,b)=>state.winByTwo?(a>=state.target&&a-b>=2):(a>=state.target&&a>b);
+const nextCallout=s=>isWon(state.score[s]+1,state.score[other(s)])?(state.games[s]+1>=winsNeeded()?'赛点':'局点'):'';
+function toast(text){state.message=text;$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>{$('#toast').classList.remove('show');state.message=''},2200)}
+function stopPauseClock(){if(state.pauseTimer){clearInterval(state.pauseTimer);state.pauseTimer=null}}
+function snapshot(){state.undo={score:[...state.score],server:state.server,phase:state.phase,pendingWinner:state.pendingWinner}}
+function startMatch(){stopPauseClock();Object.assign(state,{score:[0,0],games:[0,0],history:[],startServer:0,server:0,phase:'playing',view:'playing',pendingWinner:null,undo:null,swapped:false,pauseUsed:[false,false],pauseSide:null,pauseRemaining:0,resetArmed:false});render()}
+function beginPause(side){if(state.pauseUsed[side])return;state.pauseSide=side;state.pauseUsed[side]=true;state.pauseRemaining=60;stopPauseClock();state.pauseTimer=setInterval(()=>{state.pauseRemaining=Math.max(0,state.pauseRemaining-1);if(state.pauseRemaining===0){resumePause(true);return}if(state.view==='paused')render()},1000)}
+function resumePause(auto=false){stopPauseClock();const side=state.pauseSide;state.pauseSide=null;state.pauseRemaining=0;state.phase='playing';state.view='playing';render();toast(auto&&side!==null?`${names[side]}暂停结束`:'比赛继续')}
+function togglePause(){if(state.phase==='paused'){if(state.pauseSide===null){toast('请选择暂停方');return}resumePause();return}if(state.phase!=='playing'){toast('当前阶段不能暂停');return}const available=[0,1].filter(s=>!state.pauseUsed[s]);if(!available.length){toast('双方暂停次数均已用完');return}if(available.length===1)beginPause(available[0]);state.phase='paused';state.view='paused';render()}
+function choosePause(side){if(state.phase!=='paused'||state.pauseSide!==null)return;if(state.pauseUsed[side]){toast(`${names[side]}本场暂停已用完`);return}beginPause(side);render()}
+function addPoint(side){if(state.phase==='paused'){toast('比赛暂停中');return}if(state.phase==='over'){toast('比赛已结束');return}if(state.phase==='confirm'){if(side===state.pendingWinner)confirmGame();else toast('请由赢家确认本局');return}snapshot();state.score[side]++;state.server=serverAt(...state.score,state.startServer);if(isWon(...state.score)){state.phase='confirm';state.pendingWinner=side;state.view='confirm'}render()}
+function minusPoint(side){if(state.phase!=='playing'){toast('当前阶段不能减分');return}if(state.score[side]<=0){toast('比分已经为 0');return}snapshot();state.score[side]--;state.server=serverAt(...state.score,state.startServer);render()}
+function confirmGame(){const w=state.pendingWinner;state.games[w]++;state.history.push({a:state.score[0],b:state.score[1],winner:w});state.pendingWinner=null;if(state.games[w]>=winsNeeded()){state.phase='over';state.view='over';render();return}state.startServer=(state.games[0]+state.games[1])%2;state.server=state.startServer;state.score=[0,0];state.phase='playing';state.view='playing';state.undo=null;toast('进入下一局');render()}
+function undoPoint(){if(state.phase==='paused'){toast('比赛暂停中');return}if(!state.undo){toast('没有可撤销的操作');return}const u=state.undo;state.score=[...u.score];state.server=u.server;state.phase=u.phase;state.pendingWinner=u.pendingWinner;state.view=state.phase==='confirm'?'confirm':'playing';state.undo=null;toast('已撤销上一分');render()}
+function swapServe(){if(state.phase!=='playing'){toast('当前阶段不能换发');return}state.server=other(state.server);const natural=serverAt(...state.score,0);state.startServer=natural===state.server?0:1;toast('已手动换发');render()}
+function swapSides(){if(!['playing','paused'].includes(state.phase)){toast('当前阶段不能换边');return}state.swapped=!state.swapped;toast(state.swapped?'已记录换边，A/B 计分键保持不变':'已取消换边提示');render()}
+function showHistory(){const rows=state.history.length?state.history.map((h,i)=>`<div class="history-row"><span>第 ${i+1} 局</span><b>${h.a} : ${h.b}</b><span>${names[h.winner]} 胜</span></div>`).join(''):'<div class="history-row"><span>尚未完成任何一局</span><b>—</b><span>—</span></div>';$('#view').innerHTML=`<div class="overlay" style="position:absolute"><div class="modal"><div class="modal-icon">≡</div><h2>局史</h2><div class="history">${rows}</div><div class="modal-actions"><button class="primary-btn" data-action="close-history">返回比赛</button></div></div></div>`}
+function returnToSetup(){stopPauseClock();Object.assign(state,{view:'setup',phase:'setup',score:[0,0],games:[0,0],history:[],pendingWinner:null,undo:null,swapped:false,pauseUsed:[false,false],pauseSide:null,pauseRemaining:0,resetArmed:false});render()}
+function resetMatch(){if(state.resetArmed){returnToSetup();toast('已重置比赛')}else{state.resetArmed=true;toast('再点一次“重置”确认');setTimeout(()=>{state.resetArmed=false},3000)}}
+function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.view||(b.dataset.tab==='playing'&&['paused','over'].includes(state.view))||(b.dataset.tab==='confirm'&&state.view==='confirm')));$('#formatPill').textContent=`${state.target} 分 · ${state.best} 局 ${winsNeeded()} 胜`;const v=$('#view'),t=$('#toolbar');if(state.view==='setup'){v.innerHTML=`<div class="setup"><div><h2 class="section-title">开赛设置</h2><p class="section-sub">选好规则，点击开始。比赛中可随时暂停。</p></div><div class="setup-grid"><div class="setup-card"><div class="card-label">赛制</div><div class="segment">${[1,3,5].map(n=>`<button data-set="best" data-value="${n}" class="${state.best===n?'selected':''}">${n} 局</button>`).join('')}</div><div class="card-label">每局分数</div><div class="segment">${[11,15,21].map(n=>`<button data-set="target" data-value="${n}" class="${state.target===n?'selected':''}">${n} 分</button>`).join('')}</div><div class="note">默认：先赢 ${winsNeeded()} 局者获胜</div></div><div class="setup-card"><div class="card-label">规则</div><div class="option-list"><button class="switch-row" data-toggle="interval"><span>每 2 分换发</span><span class="switch ${state.interval===2?'on':''}"></span></button><button class="switch-row" data-action="pause-info"><span>每队暂停 1 次</span><span class="pill">60 秒</span></button></div><div class="note">10:10 后每分换发 · 局末二次确认</div></div></div><div class="setup-foot"><div class="note">A/B 名称固定，换边时不交换计分键</div><button class="primary-btn" data-action="start">开始比赛</button></div></div>`;t.innerHTML=tool('undo','撤销','↶',true)+tool('pause','暂停','Ⅱ',true)+tool('serve','换发','⇄',true)+tool('sides','换边','↔',true)+tool('history','局史','≡',true)+tool('reset','重置','↺',true);return}
+if(state.view==='paused'){const picker=state.pauseSide===null?`<div class="pause-picker"><button class="pause-choice" data-action="pause-side" data-side="0">A 方暂停</button><button class="pause-choice" data-action="pause-side" data-side="1">B 方暂停</button></div>`:'';const pauseText=state.pauseSide===null?'请选择使用暂停的一方':`${names[state.pauseSide]}暂停 · 剩余 ${state.pauseRemaining} 秒`;v.innerHTML=`<div class="overlay"><div class="modal"><div class="modal-icon">Ⅱ</div><h2>比赛暂停</h2><p>${pauseText}<br>比分与白色球标记已锁定</p><div class="modal-score">${state.score[0]} : ${state.score[1]}</div>${picker}<div class="modal-actions"><button class="primary-btn" data-action="pause" ${state.pauseSide===null?'disabled':''}>继续比赛</button><button class="ghost-btn" data-action="history">查看局史</button></div></div></div>`;t.innerHTML=tool('pause','继续','▶',state.pauseSide===null)+tool('history','局史','≡')+tool('sides',state.swapped?'已换边':'换边提示','↔')+''+''+tool('reset','重置','↺');return}
+if(state.view==='over'){const w=state.games[0]>state.games[1]?0:1;v.innerHTML=`<div class="overlay"><div class="modal"><div class="modal-icon">★</div><h2>${names[w]}赢得比赛</h2><p>${state.target} 分制 · ${state.best} 局 ${winsNeeded()} 胜</p><div class="modal-score">${state.games[0]} : ${state.games[1]}</div><div class="modal-actions"><button class="primary-btn" data-action="again">再来一场</button><button class="ghost-btn" data-action="setup">返回设置</button><button class="ghost-btn" data-action="history">局史</button></div></div></div>`;t.innerHTML=tool('history','局史','≡')+tool('again','再来一场','↻')+''+''+''+tool('reset','返回设置','↺');return}
+if(state.view==='confirm'){const w=state.pendingWinner;const finalGame=state.games[w]+1>=winsNeeded();v.innerHTML=`<div class="overlay"><div class="modal"><div class="modal-icon">✓</div><h2>${names[w]}赢得本局</h2><p>本局比分已锁定<br>${finalGame?'再次确认后将结束比赛':'再次确认后进入下一局'}</p><div class="modal-score">${state.score[0]} : ${state.score[1]}</div><div class="modal-actions"><button class="primary-btn" data-action="confirm">${finalGame?'确认比赛结果':'确认进入下一局'}</button><button class="ghost-btn" data-action="undo">撤销本分</button><button class="ghost-btn" data-action="history">局史</button></div></div></div>`;t.innerHTML=tool('undo','撤销','↶',!state.undo)+tool('confirm','确认本局','✓')+''+tool('history','局史','≡')+''+tool('reset','重置','↺');return}
+const teams=names.map((name,s)=>`<div class="team ${s===0?'blue':'red'}" data-action="add" data-side="${s}"><div class="team-head"><div class="team-head-left"><div class="team-name"><span class="dot ${s===0?'blue':'red'}"></span>${name}<span class="timeout-badge ${state.pauseUsed[s]?'used':''}" aria-label="${state.pauseUsed[s]?'暂停已使用':'暂停未使用'}">T</span></div>${state.server===s?`<span class="serve-ball" aria-label="发球方"></span>`:''}</div><div class="games">胜局 ${state.games[s]}</div></div><div class="score-wrap"><div class="score">${String(state.score[s]).padStart(2,'0')}</div><div class="score-hint">点击 +1</div></div>${nextCallout(s)?`<div class="callout">${nextCallout(s)}</div>`:''}<div class="team-foot"><span class="key-hint">${s===0?'SW1 加分 · 左摇杆减分':'SW2 加分 · 右摇杆减分'}</span></div></div>`).join('');v.innerHTML=`<div class="match"><div class="match-status"><span>第 ${state.games[0]+state.games[1]+1} 局</span>${state.swapped?'<span class="pill warn">已请求换边</span>':''}</div><div class="teams">${teams}</div></div>`;t.innerHTML=tool('undo','撤销','↶',!state.undo)+tool('pause','暂停','Ⅱ',state.pauseUsed[0]&&state.pauseUsed[1])+tool('serve','换发','⇄')+tool('sides',state.swapped?'已换边':'换边提示','↔')+tool('history','局史','≡')+tool('reset','重置','↺')}
+function tool(action,label,icon,disabled=false){return `<button class="tool-btn ${action==='reset'?'danger':''}" data-action="${action}" ${disabled?'disabled':''}><span class="tool-icon">${icon}</span><span>${action==='reset'&&state.resetArmed?'确认重置':label}</span></button>`}
+$('#screen').addEventListener('click',e=>{const b=e.target.closest('button,[data-action]');if(!b)return;if(b.dataset.set){state[b.dataset.set]=Number(b.dataset.value);render();return}if(b.dataset.toggle){if(b.dataset.toggle==='winByTwo')state.winByTwo=!state.winByTwo;else state.interval=state.interval===2?1:2;render();return}const a=b.dataset.action;if(a==='add')addPoint(Number(b.dataset.side));else if(a==='minus')minusPoint(Number(b.dataset.side));else if(a==='start'||a==='again')startMatch();else if(a==='undo')undoPoint();else if(a==='pause')togglePause();else if(a==='pause-side')choosePause(Number(b.dataset.side));else if(a==='confirm')confirmGame();else if(a==='serve')swapServe();else if(a==='sides')swapSides();else if(a==='history')showHistory();else if(a==='close-history')render();else if(a==='reset')resetMatch();else if(a==='setup')returnToSetup();else if(a==='pause-info')toast('每队每场可暂停 1 次，每次 60 秒')});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const tab=b.dataset.tab;if(tab==='setup')returnToSetup();else if(tab==='playing'){if(state.phase==='setup')startMatch();else if(state.phase==='paused'){state.view='paused'}else if(state.phase!=='over'){state.view='playing'}}else if(tab==='confirm'){stopPauseClock();state.score=[11,9];state.games=[0,0];state.server=0;state.phase='confirm';state.pendingWinner=0;state.view='confirm';state.undo={score:[10,9],server:0,phase:'playing',pendingWinner:null}}render()}));
+document.querySelector('[data-approve]').addEventListener('click',()=>{window.sendToAgent({type:'ui_approval',component:'乒乓球计分器',scope:'核心单场计分',format:'11分，3局2胜，净胜2分，每2分换发',screens:['开赛设置','比赛进行中','局末确认','暂停','比赛结束'],controls:'触摸屏；SW1/SW2加分，左右摇杆减分，上撤销，下暂停；每队暂停1次60秒'},{submit:true})});
+render();
+</script>
